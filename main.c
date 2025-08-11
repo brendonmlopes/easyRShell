@@ -8,7 +8,7 @@ int main(){
 	system("echo 'Choose a port to listen on (e.g., 666):'");
 	scanf("%5s", portNumber);
 	char cmd[64];
-	snprintf(cmd, sizeof(cmd), "sudo ncat -lp %s -e /bin/bash", portNumber);
+	snprintf(cmd, sizeof(cmd), "sudo ncat -lp %s", portNumber);
 	printf("Listening on port %s...\n", portNumber);
 	while(true){
 		system(cmd);

